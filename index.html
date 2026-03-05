@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DAVEZART Masterpiece</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;600;900&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+    <style>
+        /* Custom Base Styles */
+        body {
+            background-color: #050505;
+            color: #ffffff;
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            margin: 0;
+        }
+
+        /* Dynamic Gradient Title */
+        .gradient-text {
+            background: linear-gradient(90deg, #ff00cc, #3333ff, #00ccff, #ff00cc);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: gradientMove 6s ease infinite;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Glitch Effect for Title */
+        .glitch-wrapper {
+            position: relative;
+        }
+        .glitch::before, .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #050505;
+        }
+        .glitch::before {
+            left: 2px;
+            text-shadow: -1px 0 #ff00c1;
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim 5s infinite linear alternate-reverse;
+        }
+        .glitch::after {
+            left: -2px;
+            text-shadow: -1px 0 #00fff9;
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim2 5s infinite linear alternate-reverse;
+        }
+
+        @keyframes glitch-anim {
+            0% { clip: rect(30px, 9999px, 10px, 0); }
+            20% { clip: rect(80px, 9999px, 90px, 0); }
+            40% { clip: rect(10px, 9999px, 50px, 0); }
+            60% { clip: rect(40px, 9999px, 20px, 0); }
+            80% { clip: rect(70px, 9999px, 60px, 0); }
+            100% { clip: rect(20px, 9999px, 80px, 0); }
+        }
+        @keyframes glitch-anim2 {
+            0% { clip: rect(10px, 9999px, 80px, 0); }
+            20% { clip: rect(40px, 9999px, 20px, 0); }
+            40% { clip: rect(70px, 9999px, 60px, 0); }
+            60% { clip: rect(30px, 9999px, 10px, 0); }
+            80% { clip: rect(80px, 9999px, 90px, 0); }
+            100% { clip: rect(50px, 9999px, 30px, 0); }
+        }
+
+        /* Button Styling & Animation */
+        .btn-contact {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+        
+        .btn-contact::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+        
+        .btn-contact:hover::before {
+            left: 100%;
+        }
+
+        .btn-contact:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(34, 197, 94, 0.6);
+        }
+
+        .btn-contact:active {
+            transform: scale(0.95);
+        }
+
+        /* Canvas Layer */
+        #artCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none; /* Let clicks pass through to content */
+        }
+
+        /* Content Layer */
+        .content-layer {
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Floating Animation for Artworks */
+        .float-anim {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center selection:bg-green-500 selection:text-black">
+
+    <!-- Interactive Background Canvas -->
+    <canvas id="artCanvas"></canvas>
+
+    <!-- Main Content -->
+    <main class="content-layer w-full max-w-6xl px-4 py-12 flex flex-col items-center text-center">
+        
+        <!-- Header / Title -->
+        <header class="mb-16 relative">
+            <div class="glitch-wrapper">
+                <h1 class="glitch text-6xl md:text-8xl font-black tracking-tighter uppercase mb-2" data-text="DAVEZART">
+                    <span class="gradient-text">DAVEZART</span>
+                </h1>
+            </div>
+            <p class="text-xl md:text-2xl text-gray-400 font-light tracking-[0.3em] uppercase mt-4 opacity-80">Masterpiece Collection</p>
+            <div class="w-24 h-1 bg-gradient-to-r from-transparent via-green-500 to-transparent mx-auto mt-6"></div>
+        </header>
+
+        <!-- Artwork Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 w-full mb-20 perspective-1000">
+            
+            <!-- Art Piece 1 -->
+            <div class="group relative h-80 w-full rounded-xl overflow-hidden cursor-pointer float-anim" style="animation-delay: 0s;">
+                <div class="absolute inset-0 bg-gradient-to-br from-purple-900 to-blue-900 opacity-80 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <!-- Simulated Art Content -->
+                <div class="absolute inset-0 flex items-center justify-center p-6">
+                    <div class="w-full h-full border-2 border-white/20 rounded-lg flex flex-col items-center justify-center relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-full h-full bg-[url('https://images.unsplash.com/photo-1549490349-8643362247b5?q=80&w=1000&auto=format&fit=crop')] bg-cover bg-center opacity-60 mix-blend-overlay group-hover:scale-110 transition-transform duration-700"></div>
+                        <h3 class="text-3xl font-bold text-white z-10 drop-shadow-lg">Ethereal</h3>
+                        <p class="text-sm text-gray-200 z-10 mt-2 tracking-widest">DIGITAL MIXED MEDIA</p>
+                    </div>
+                </div>
+                <div class="absolute bottom-0 left-0 w-full h-1 bg-green-500 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></div>
+            </div>
+
+            <!-- Art Piece 2 -->
+            <div class="group relative h-80 w-full rounded-xl overflow-hidden cursor-pointer float-anim" style="animation-delay: 1s;">
+                <div class="absolute inset-0 bg-gradient-to-br from-red-900 to-orange-900 opacity-80 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <div class="absolute inset-0 flex items-center justify-center p-6">
+                    <div class="w-full h-full border-2 border-white/20 rounded-lg flex flex-col items-center justify-center relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-full h-full bg-[url('https://images.unsplash.com/photo-1547891654-e66ed7ebb968?q=80&w=1000&auto=format&fit=crop')] bg-cover bg-center opacity-60 mix-blend-overlay group-hover:scale-110 transition-transform duration-700"></div>
+                        <h3 class="text-3xl font-bold text-white z-10 drop-shadow-lg">Chaos Theory</h3>
+                        <p class="text-sm text-gray-200 z-10 mt-2 tracking-widest">OIL & ACRYLIC</p>
+                    </div>
+                </div>
+                <div class="absolute bottom-0 left-0 w-full h-1 bg-green-500 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></div>
+            </div>
+
+            <!-- Art Piece 3 -->
+            <div class="group relative h-80 w-full rounded-xl overflow-hidden cursor-pointer float-anim" style="animation-delay: 2s;">
+                <div class="absolute inset-0 bg-gradient-to-br from-emerald-900 to-teal-900 opacity-80 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <div class="absolute inset-0 flex items-center justify-center p-6">
+                    <div class="w-full h-full border-2 border-white/20 rounded-lg flex flex-col items-center justify-center relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-full h-full bg-[url('https://images.unsplash.com/photo-1515405295579-ba7b45403062?q=80&w=1000&auto=format&fit=crop')] bg-cover bg-center opacity-60 mix-blend-overlay group-hover:scale-110 transition-transform duration-700"></div>
+                        <h3 class="text-3xl font-bold text-white z-10 drop-shadow-lg">Silent Echo</h3>
+                        <p class="text-sm text-gray-200 z-10 mt-2 tracking-widest">CHARCOAL & PASTEL</p>
+                    </div>
+                </div>
+                <div class="absolute bottom-0 left-0 w-full h-1 bg-green-500 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></div>
+            </div>
+
+        </div>
+
+        <!-- Contact Button -->
+        <div class="relative group">
+            <div class="absolute -inset-1 bg-gradient-to-r from-green-400 to-emerald-600 rounded-lg blur opacity-25 group-hover:opacity-75 transition duration-1000 group-hover:duration-200"></div>
+            <a href="https://linktr.ee/Davez_artORACLE" target="_blank" class="btn-contact relative px-12 py-5 bg-green-600 rounded-lg leading-none flex items-center divide-x divide-gray-600">
+                <span class="flex items-center space-x-5">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                    </svg>
+                    <span class="pr-6 text-gray-100 font-bold tracking-widest text-lg">CONTACT</span>
+                </span>
+                <span class="pl-6 text-green-100 group-hover:text-white transition duration-200 text-sm font-semibold">OPEN LINKTREE &rarr;</span>
+            </a>
+        </div>
+
+        <footer class="mt-20 text-gray-600 text-xs tracking-widest uppercase">
+            &copy; 2023 DAVEZART. All Rights Reserved.
+        </footer>
+
+    </main>
+
+    <script>
+        /**
+         * Interactive Art Tools Effects (Canvas)
+         * Simulates a brush/palette knife effect following the mouse
+         * and adds random paint splatters.
+         */
+        const canvas = document.getElementById('artCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        let width, height;
+        let particles = [];
+        
+        // Resize handling
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        // Mouse tracking
+        const mouse = { x: -100, y: -100, lastX: -100, lastY: -100 };
+        window.addEventListener('mousemove', (e) => {
+            mouse.lastX = mouse.x;
+            mouse.lastY = mouse.y;
+            mouse.x = e.clientX;
+            mouse.y = e.clientY;
+            
+            // Create paint trail on move
+            if (Math.random() > 0.5) {
+                createParticle(mouse.x, mouse.y, 'trail');
+            }
+        });
+
+        // Click splatter effect
+        window.addEventListener('mousedown', (e) => {
+            for(let i=0; i<15; i++) {
+                createParticle(e.clientX, e.clientY, 'splash');
+            }
+        });
+
+        class Particle {
+            constructor(x, y, type) {
+                this.x = x;
+                this.y = y;
+                this.type = type;
+                this.size = Math.random() * 5 + 2;
+                
+                // Random artistic colors
+                const colors = ['#ff00cc', '#3333ff', '#00ccff', '#ffffff', '#22c55e'];
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+                
+                if (type === 'splash') {
+                    const angle = Math.random() * Math.PI * 2;
+                    const speed = Math.random() * 5 + 2;
+                    this.vx = Math.cos(angle) * speed;
+                    this.vy = Math.sin(angle) * speed;
+                    this.life = 1.0;
+                    this.decay = Math.random() * 0.03 + 0.01;
+                } else {
+                    // Trail
+                    this.vx = (Math.random() - 0.5) * 1;
+                    this.vy = (Math.random() - 0.5) * 1;
+                    this.life = 1.0;
+                    this.decay = 0.02;
+                    this.size = Math.random() * 3;
+                }
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                
+                if (this.type === 'splash') {
+                    this.vy += 0.1; // Gravity
+                    this.vx *= 0.95; // Friction
+                    this.vy *= 0.95;
+                }
+                
+                this.life -= this.decay;
+            }
+
+            draw(ctx) {
+                ctx.globalAlpha = this.life;
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+                
+                // Add a "glow" effect
+                ctx.shadowBlur = 10;
+                ctx.shadowColor = this.color;
+                ctx.fill();
+                ctx.shadowBlur = 0;
+                ctx.globalAlpha = 1.0;
+            }
+        }
+
+        function createParticle(x, y, type) {
+            particles.push(new Particle(x, y, type));
+        }
+
+        // Animation Loop
+        function animate() {
+            // Clear with fade effect for trails
+            ctx.fillStyle = 'rgba(5, 5, 5, 0.2)'; // Matches bg color #050505 with opacity
+            ctx.fillRect(0, 0, width, height);
+
+            // Draw connecting line for brush effect if moving fast enough
+            if (mouse.x > 0 && Math.abs(mouse.x - mouse.lastX) > 2) {
+                ctx.beginPath();
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
+                ctx.lineWidth = 2;
+                ctx.moveTo(mouse.lastX, mouse.lastY);
+                ctx.lineTo(mouse.x, mouse.y);
+                ctx.stroke();
+            }
+
+            // Update and draw particles
+            for (let i = particles.length - 1; i >= 0; i--) {
+                particles[i].update();
+                particles[i].draw(ctx);
+                if (particles[i].life <= 0) {
+                    particles.splice(i, 1);
+                }
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+
+        // Add subtle parallax to artwork on mouse move
+        document.addEventListener('mousemove', (e) => {
+            const x = (window.innerWidth - e.pageX * 2) / 100;
+            const y = (window.innerHeight - e.pageY * 2) / 100;
+            
+            const cards = document.querySelectorAll('.group');
+            cards.forEach((card, index) => {
+                const speed = (index + 1) * 0.5;
+                card.style.transform = `translateX(${x * speed}px) translateY(${y * speed}px)`;
+            });
+        });
+
+    </script>
+</body>
+</html>
